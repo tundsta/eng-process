@@ -1,0 +1,8 @@
+{
+  "name": "eng-process",
+  "version": "0.1.0",
+  "description": "Software engineering development workflow and process plugin with structured stages for plan review, code review, and more.",
+  "author": {
+    "name": "tundsta"
+  }
+}
