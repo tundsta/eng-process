@@ -19,11 +19,11 @@ Software engineering development workflow plugin for Claude Code.
 | `/prd-beads-slices` | PRD to beads/slices conversion |
 | `/plan-review` | Structured plan review checklist |
 | `/review-all` | Orchestrated parallel code review |
-| `/code-review-python` | Python code review |
-| `/code-review-typescript` | TypeScript code review |
 | `/security-review` | Security review |
 | `/performance-review` | Performance review |
 | `/data-review` | Data layer/migration review |
+| `/code-review-typescript` | TypeScript code review |
+| `/code-review-python` | Python code review |
 | `/functional-core` | Functional core / imperative shell patterns |
 
 ## Skills
