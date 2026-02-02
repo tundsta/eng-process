@@ -195,12 +195,12 @@ IMPORTANCE
 
 This skill provides additional resources through progressive disclosure:
 
-**templates.md** - Load when creating hypothesis documents:
+[templates.md](./templates.md) - Load when creating hypothesis documents:
 - Product Mode Template (complete hypothesis document)
 - Personal Mode Template (simplified for personal projects)
 - Upgrade Path (Personal → Product transition)
 
-**reference.md** - Load when planning tests or need guidance:
+[reference.md](./reference.md) - Load when planning tests or need guidance:
 - Testing Methods by Assumption Type
 - Timeline Guidance for validation
 - Common Pitfalls to avoid

@@ -371,11 +371,11 @@ Once your event model is complete, you can use it to:
 
 This skill provides additional resources through progressive disclosure:
 
-**templates.md** - Load when creating event model documents:
+[templates.md](./templates.md) - Load when creating event model documents:
 - Quick Start Template (minimal structure)
 - Comprehensive Template (detailed modeling)
 
-**examples.md** - Load for reference when modeling:
+[examples.md](./examples.md) - Load for reference when modeling:
 - Complete E-commerce Checkout Example (shows full modeling process)
 
 To access these, simply ask: "Show me the Quick Start template" or "Show me an example event model"

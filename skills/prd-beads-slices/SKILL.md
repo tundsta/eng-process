@@ -408,7 +408,7 @@ bd create "Returning user stays logged in across sessions" \
 ## References
 
 See bundled reference files for:
-- `references/slice-sizing-guide.md` - Detailed sizing examples
-- `references/acceptance-criteria.md` - AC writing patterns
-- `references/example-conversions.md` - Full PRD conversion examples
-- `assets/prd-template.md` - Template for agent-friendly PRDs
+- [slice-sizing-guide.md](./references/slice-sizing-guide.md) - Detailed sizing examples
+- [acceptance-criteria.md](./references/acceptance-criteria.md) - AC writing patterns
+- [example-conversions.md](./references/example-conversions.md) - Full PRD conversion examples
+- [prd-template.md](./assets/prd-template.md) - Template for agent-friendly PRDs
