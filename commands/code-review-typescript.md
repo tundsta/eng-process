@@ -10,7 +10,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-Review the provided TypeScript code using the eng-process:code-review-typescript skill framework.
+Review the provided TypeScript code using the code-review-typescript skill framework.
 
 If the user provided a file path or code reference, read it first. If the code is in the current conversation context, use that.
 

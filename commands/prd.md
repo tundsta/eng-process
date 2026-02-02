@@ -10,7 +10,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-Generate a Lean PRD using the eng-process:prd skill framework.
+Generate a Lean PRD using the prd skill framework.
 
 If the user provided a feature description or file path, use that as input. If the feature is described in the current conversation context, use that.
 

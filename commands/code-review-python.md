@@ -10,7 +10,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-Review the provided Python code using the eng-process:code-review-python skill framework.
+Review the provided Python code using the code-review-python skill framework.
 
 If the user provided a file path or directory, read the relevant files first. If the code is in the current conversation context, use that.
 

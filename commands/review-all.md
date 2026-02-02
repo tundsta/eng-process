@@ -10,7 +10,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-Run a comprehensive code review using the eng-process:review-all skill framework.
+Run a comprehensive code review using the review-all skill framework.
 
 If the user provided file paths or a PR reference, use those to determine scope. Otherwise, detect scope from git changes.
 

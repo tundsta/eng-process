@@ -1,5 +1,5 @@
 ---
-name: eng-process:code-review-python
+name: code-review-python
 description: >-
   This skill should be used when the user asks to "review Python code",
   "check Python quality", "Python code review", "review this Python",

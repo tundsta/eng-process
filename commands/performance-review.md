@@ -10,7 +10,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-Perform a performance review using the eng-process:performance-review skill framework.
+Perform a performance review using the performance-review skill framework.
 
 If the user provided a file path or directory, read the relevant code first. If the code is in the current conversation context, use that.
 

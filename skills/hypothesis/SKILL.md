@@ -1,5 +1,5 @@
 ---
-name: eng-process:hypothesis
+name: hypothesis
 description: Provides XYZ hypothesis format, assumption mapping framework (Desirability/Feasibility/Viability), Product Mode and Personal Mode templates, testing methods, and best practices for hypothesis-driven product development.
 ---
 

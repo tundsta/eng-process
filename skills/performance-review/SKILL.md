@@ -1,5 +1,5 @@
 ---
-name: eng-process:performance-review
+name: performance-review
 description: >-
   Cross-cutting performance reviewer for any language. Use when user asks to
   "performance review", "check performance", "performance audit", "optimize",
@@ -316,8 +316,8 @@ app.get('/data', async (req, res) => {
 
 **Integration with Language-Specific Reviews:**
 ```
-Code Change -> eng-process:performance-review (cross-cutting)
-            -> eng-process:code-review-typescript OR eng-process:code-review-python (language-specific)
+Code Change -> performance-review (cross-cutting)
+            -> code-review-typescript OR code-review-python (language-specific)
             -> Remediate -> Re-review -> Commit
 ```
 

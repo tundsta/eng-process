@@ -1,5 +1,5 @@
 ---
-name: eng-process:code-review-typescript
+name: code-review-typescript
 description: >-
   This skill should be used when the user asks to "review TypeScript code",
   "check code quality", "code review", "help me refactor this",

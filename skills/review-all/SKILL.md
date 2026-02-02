@@ -1,5 +1,5 @@
 ---
-name: eng-process:review-all
+name: review-all
 description: >-
   Orchestrator that spawns parallel review Tasks for comprehensive code review.
   Use when user asks to "review all", "full review", "comprehensive review",
@@ -23,15 +23,15 @@ Determine what's being reviewed:
 ### Step 2: Select Reviewers
 
 **Always spawn (cross-cutting):**
-- `eng-process:security-review` - Input validation, auth, secrets, dependencies
-- `eng-process:performance-review` - Algorithmic complexity, database queries, memory, concurrency
+- `security-review` - Input validation, auth, secrets, dependencies
+- `performance-review` - Algorithmic complexity, database queries, memory, concurrency
 
 **Language-specific (spawn based on detection):**
-- TypeScript detected → `eng-process:code-review-typescript`
-- Python detected → `eng-process:code-review-python`
+- TypeScript detected → `code-review-typescript`
+- Python detected → `code-review-python`
 
 **Conditional (spawn if data layer changes detected):**
-- Migrations, schema files, SQL, or ORM changes → `eng-process:data-review`
+- Migrations, schema files, SQL, or ORM changes → `data-review`
 
 **Detection patterns for data layer:**
 ```
@@ -48,7 +48,7 @@ Use the Task tool to run each reviewer in parallel. Each Task should:
 
 **Task Prompt Template:**
 ```
-Load the skill `eng-process:<reviewer-name>` and review the following files:
+Load the skill `<reviewer-name>` and review the following files:
 <file list>
 
 Context: <any relevant context from user>
@@ -78,16 +78,16 @@ Collect all Task results and merge into a unified report organized by severity:
 
 ### Reviewer Summaries
 
-#### eng-process:security-review
+#### security-review
 [Overall posture, risk level, key findings]
 
-#### eng-process:performance-review
+#### performance-review
 [Overall posture, risk level, key findings]
 
-#### eng-process:code-review-<language>
+#### code-review-<language>
 [Overall assessment, quality score, key findings]
 
-#### eng-process:data-review (if applicable)
+#### data-review (if applicable)
 [Overall posture, risk level, key findings]
 ```
 
@@ -101,10 +101,10 @@ Collect all Task results and merge into a unified report organized by severity:
 1. Runs `git diff --name-only origin/main` to get changed files
 2. Detects: 3 TypeScript files, 1 migration file
 3. Spawns 4 parallel Tasks:
-   - Task 1: `eng-process:security-review` on all files
-   - Task 2: `eng-process:performance-review` on all files
-   - Task 3: `eng-process:code-review-typescript` on .ts/.tsx files
-   - Task 4: `eng-process:data-review` on migration file
+   - Task 1: `security-review` on all files
+   - Task 2: `performance-review` on all files
+   - Task 3: `code-review-typescript` on .ts/.tsx files
+   - Task 4: `data-review` on migration file
 4. Waits for all Tasks to complete
 5. Aggregates findings: 2 Critical (security), 3 Important (perf, typescript), 5 Minor
 6. Returns unified report
@@ -115,11 +115,11 @@ Collect all Task results and merge into a unified report organized by severity:
 
 | Skill | Focus | Always Run? |
 |-------|-------|-------------|
-| `eng-process:security-review` | Input validation, auth, secrets, deps | ✅ Yes |
-| `eng-process:performance-review` | Complexity, DB queries, memory, concurrency | ✅ Yes |
-| `eng-process:code-review-typescript` | Functional patterns, types, TS-specific | TypeScript files present |
-| `eng-process:code-review-python` | Functional patterns, Python-specific | Python files present |
-| `eng-process:data-review` | Migrations, integrity, privacy, transactions | Data layer changes |
+| `security-review` | Input validation, auth, secrets, deps | ✅ Yes |
+| `performance-review` | Complexity, DB queries, memory, concurrency | ✅ Yes |
+| `code-review-typescript` | Functional patterns, types, TS-specific | TypeScript files present |
+| `code-review-python` | Functional patterns, Python-specific | Python files present |
+| `data-review` | Migrations, integrity, privacy, transactions | Data layer changes |
 
 ---
 
@@ -134,9 +134,9 @@ This skill provides **orchestrated mode** for comprehensive review. Individual s
 
 **Manual (individual skills):**
 ```
-"security review this file" → eng-process:security-review only
-"check performance of this query" → eng-process:performance-review only
-"review this TypeScript code" → eng-process:code-review-typescript only
+"security review this file" → security-review only
+"check performance of this query" → performance-review only
+"review this TypeScript code" → code-review-typescript only
 ```
 
 Both approaches are valid. Use orchestrated mode for:

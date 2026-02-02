@@ -10,7 +10,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-Convert the provided PRD to beads issues using the eng-process:prd-beads-slices skill framework.
+Convert the provided PRD to beads issues using the prd-beads-slices skill framework.
 
 If the user provided a file path or PRD reference, read it first. If the PRD is in the current conversation context, use that.
 

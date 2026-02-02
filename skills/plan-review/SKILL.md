@@ -1,5 +1,5 @@
 ---
-name: eng-process:plan-review
+name: plan-review
 description: Structured plan review checklist to catch problems before implementation. Guides through triage, understanding, simplicity, and risk assessment with clear decision outcomes. Use when user says /plan-review, review my plan, check this plan, review the plan, plan review, validate my approach, check my implementation plan, or similar requests for plan validation.
 ---
 
@@ -350,7 +350,7 @@ This skill activates on:
 - "review before implementing"
 
 **Negative scope (do NOT activate):**
-- General code review requests (use eng-process:code-review-typescript or eng-process:code-review-python skill)
+- General code review requests (use code-review-typescript or code-review-python skill)
 - Architecture discussions without a specific plan
 - Brainstorming sessions
 - Requirements gathering

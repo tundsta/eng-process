@@ -1,5 +1,5 @@
 ---
-name: eng-process:security-review
+name: security-review
 description: >-
   Cross-cutting security reviewer for any language. Use when user asks to
   "security review", "check security", "security audit", "vulnerability check",
@@ -290,8 +290,8 @@ app.get('/documents/:id', async (req, res) => {
 
 **Integration with Language-Specific Reviews:**
 ```
-Code Change -> eng-process:security-review (cross-cutting)
-            -> eng-process:code-review-typescript OR eng-process:code-review-python (language-specific)
+Code Change -> security-review (cross-cutting)
+            -> code-review-typescript OR code-review-python (language-specific)
             -> Remediate -> Re-review -> Commit
 ```
 

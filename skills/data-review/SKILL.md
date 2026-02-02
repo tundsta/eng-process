@@ -1,5 +1,5 @@
 ---
-name: eng-process:data-review
+name: data-review
 description: >-
   Cross-cutting data integrity reviewer for any language. Use when user asks to
   "data review", "migration review", "database review", "schema review",
@@ -319,8 +319,8 @@ ALTER TABLE products ALTER COLUMN description TYPE VARCHAR(100);
 
 **Integration with Language-Specific Reviews:**
 ```
-Code Change -> eng-process:data-review (cross-cutting)
-            -> eng-process:code-review-typescript OR eng-process:code-review-python (language-specific)
+Code Change -> data-review (cross-cutting)
+            -> code-review-typescript OR code-review-python (language-specific)
             -> Remediate -> Re-review -> Commit
 ```
 

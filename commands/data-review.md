@@ -10,7 +10,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-Review the provided code or data layer changes using the eng-process:data-review skill framework.
+Review the provided code or data layer changes using the data-review skill framework.
 
 If the user provided a file path or migration reference, read it first. If the changes are in the current conversation context, use that.
 

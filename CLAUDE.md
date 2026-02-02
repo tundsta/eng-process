@@ -46,24 +46,9 @@ skills/                # All skills at root level (12)
   functional-core/
 ```
 
-## Command-to-Skill Mapping
+## Command-to-Skill Naming
 
-Each command invokes a corresponding skill. Commands are thin entry points; skills contain the actual logic and instructions. Commands and skills use the same flat names.
-
-| Command | Skill |
-|---------|-------|
-| `hypothesis` | `hypothesis` |
-| `event-model` | `event-model` |
-| `prd` | `prd` |
-| `prd-beads-slices` | `prd-beads-slices` |
-| `plan-review` | `plan-review` |
-| `review-all` | `review-all` |
-| `security-review` | `security-review` |
-| `performance-review` | `performance-review` |
-| `data-review` | `data-review` |
-| `code-review-typescript` | `code-review-typescript` |
-| `code-review-python` | `code-review-python` |
-| `functional-core` | `functional-core` |
+Commands and skills share the same base name. Each command is a thin entry point that invokes its corresponding skill. Skills use short names (e.g., `security-review`).
 
 ## Skill Compliance Checklist
 

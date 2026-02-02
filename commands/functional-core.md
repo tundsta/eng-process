@@ -10,7 +10,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-Apply the Functional Core / Imperative Shell architecture pattern using the eng-process:functional-core skill framework.
+Apply the Functional Core / Imperative Shell architecture pattern using the functional-core skill framework.
 
 If the user provided a feature name or file path, read the relevant code first. If context is in the current conversation, use that.
 

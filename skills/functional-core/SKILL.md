@@ -1,5 +1,5 @@
 ---
-name: eng-process:functional-core
+name: functional-core
 description: >
   Functional Core / Imperative Shell architecture pattern for feature development.
   Use when building new features, designing vertical slices, improving testability,
@@ -319,9 +319,9 @@ The pattern works in any language:
 
 ## Integration with Other Skills
 
-- **eng-process:prd-beads-slices**: Each bead slice follows this structure
-- **eng-process:code-review-typescript** / **eng-process:code-review-python**: Reviews adherence to functional core principles
-- **eng-process:event-model**: Events flow through pure domain logic
+- **prd-beads-slices**: Each bead slice follows this structure
+- **code-review-typescript** / **code-review-python**: Reviews adherence to functional core principles
+- **event-model**: Events flow through pure domain logic
 
 ## Quick Reference
 

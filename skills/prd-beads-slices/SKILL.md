@@ -1,5 +1,5 @@
 ---
-name: eng-process:prd-beads-slices
+name: prd-beads-slices
 description: Convert PRDs to thin vertical slices as beads issues. Use when user says "convert PRD to beads", "slice this feature", "help with acceptance criteria", or wants to run the ralph-beads agent loop.
 ---
 

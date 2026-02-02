@@ -10,7 +10,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-Help the user develop their hypothesis using the eng-process:hypothesis skill framework.
+Help the user develop their hypothesis using the hypothesis skill framework.
 
 If the user provided a project name or description, use that as context. If not, ask what they're building.
 

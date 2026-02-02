@@ -1,5 +1,5 @@
 ---
-name: eng-process:event-model
+name: event-model
 description: Guides through Event Modeling process for designing event-driven systems. Provides core concepts (events, commands, read models), patterns (CRUD, Sagas, Compensation), templates, and best practices for understanding business domains.
 ---
 

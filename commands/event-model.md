@@ -10,7 +10,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-Guide the user through Event Modeling using the eng-process:event-model skill framework.
+Guide the user through Event Modeling using the event-model skill framework.
 
 If the user provided a system or feature description, use that as the starting point. Otherwise, ask what system or feature they want to model.
 

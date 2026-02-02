@@ -10,7 +10,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-Review the provided plan using the eng-process:plan-review skill framework.
+Review the provided plan using the plan-review skill framework.
 
 If the user provided a file path or plan reference, read it first. If the plan is in the current conversation context, use that.
 

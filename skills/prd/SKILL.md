@@ -1,5 +1,5 @@
 ---
-name: eng-process:prd
+name: prd
 description: "Generate a Lean PRD (hypothesis-driven) for a new feature. Use when planning a feature, starting a new project, or when asked to create a PRD. Triggers on: create a prd, write prd for, plan this feature, requirements for, spec out."
 ---
 
