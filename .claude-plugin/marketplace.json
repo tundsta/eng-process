@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "eng-process",
+  "description": "Software engineering development workflow and process",
+  "owner": {
+    "name": "tundsta"
+  },
+  "plugins": [
+    {
+      "name": "eng-process",
+      "description": "Software engineering development workflow and process plugin with structured stages for plan review, code review, and more.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}
