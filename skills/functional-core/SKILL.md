@@ -1,9 +1,10 @@
 ---
 name: functional-core
-description: >
-  Functional Core / Imperative Shell architecture pattern for feature development.
-  Use when building new features, designing vertical slices, improving testability,
-  or refactoring code to separate pure domain logic from side effects.
+description: >-
+  This skill should be used when applying the Functional Core / Imperative Shell
+  architecture pattern. Triggers on "build a new feature", "design vertical slices",
+  "separate pure logic from side effects", "improve testability", "functional core",
+  or "refactor to functional core".
 ---
 
 # Functional Core / Imperative Shell
@@ -235,11 +236,14 @@ async function saveStatus(
 When building a new feature:
 
 1. **Create feature folder**: `features/[feature_name]/`
-2. **Define models first**: Types flow from domain understanding
-3. **Write pure logic**: Business rules with no I/O
-4. **Test the core**: Trivial unit tests for pure functions
-5. **Build the shell**: Orchestrate I/O around pure logic
-6. **Integration test**: End-to-end validation
+2. **Define models** (model.ts): Types flow from domain understanding
+3. **Write pure logic** (logic.ts): Business rules with no I/O
+4. **Test the core** (logic.test.ts): Trivial unit tests for pure functions
+5. **Build the shell** (handler.ts): Orchestrate I/O around pure logic
+6. **Wire exports** (index.ts): Public API surface for cross-slice consumption
+7. **Integration test**: End-to-end validation
+
+See [Execution Discipline](#execution-discipline) below for detailed IN/OUT/DONE signals per step.
 
 ## Design Questions
 
@@ -316,6 +320,62 @@ The pattern works in any language:
 | Python | Pure functions | FastAPI routes | returns tuples/dataclasses |
 | Go | Pure functions | HTTP handlers | error returns |
 | C#/F# | Pure functions | Controllers | Result types |
+
+## Execution Discipline
+
+Three disciplines for executing feature work within vertical slices.
+
+### 1. Micro-Task Pipeline (IN/OUT/DONE)
+
+Each step in the Implementation Recipe (above) is a self-contained micro-task. Complete one fully before starting the next. This table elaborates Recipe steps 2-7 with explicit entry criteria, outputs, and completion signals:
+
+| Recipe Step | IN | OUT | DONE signal |
+|-------------|-----|-----|-------------|
+| 2. model.ts | PRD acceptance criteria, shared types | Exported input/output types | Compiles, no `any`, all domain concepts named |
+| 3. logic.ts | model.ts types | Pure functions with typed signatures | All functions return typed results, zero I/O imports |
+| 4. logic.test.ts | logic.ts, model.ts | Passing test suite | All code paths covered, edge cases explicit |
+| 5. handler.ts | logic.ts, model.ts, infra adapters | Working endpoint/handler | End-to-end flow works via curl/manual test |
+| 6. index.ts | All above | Public API surface | Only intended exports visible |
+| 7. Integration | Running system | Feature accessible | Acceptance criteria verified |
+
+Recipe Step 1 (create feature folder) is a prerequisite — create the folder before starting the pipeline.
+
+**Discipline:**
+- Each step's OUT becomes the next step's IN (pipeline, not parallel)
+- If a step fails its DONE signal, fix it before proceeding
+- Persist at natural completion points (git commit after each step is ideal, WIP commits acceptable)
+
+### 2. Cross-Slice Boundaries
+
+- Feature A must never import Feature B's internals (logic.ts, handler.ts)
+- Cross-slice interaction via `index.ts` exports only (the published contract)
+- Shared data between features → define in `shared/` module with its own model.ts
+- If an agent needs to understand Feature B to modify Feature A, there is often a missing abstraction in `shared/`
+
+### 3. Durable vs Regenerable
+
+When working with AI-assisted development, know what persists across rewrites and what can be regenerated from specifications.
+
+**Durable (keep across rewrites):**
+- model.ts — typed contracts at boundaries, consumers depend on these
+- Integration tests — verify behavior from outside ("does login work?")
+- index.ts exports — public API surface that callers expect
+- PRD / acceptance criteria — domain knowledge lives here, not in code
+
+**Regenerable (can regenerate from types + specs + integration tests — always follow the rewrite protocol below):**
+- logic.ts — pure function implementations (core domain rules, but reproducible given types and specs)
+- handler.ts — infrastructure glue (may contain subtle infra concerns like auth checks — integration tests must cover these)
+- Unit tests — tied to implementation details, rewritten alongside logic.ts
+- Internal helpers — not exported, not consumed externally
+
+**Rewrite protocol (mandatory before regenerating any artifact):**
+1. Run integration tests — establish passing baseline
+2. Regenerate the artifact from types, specs, and acceptance criteria
+3. Run integration tests again — must still pass (behavior preserved)
+   - **If tests fail:** the rewrite changed behavior, not just implementation — investigate before proceeding
+4. Rewrite unit tests alongside regenerated logic
+
+---
 
 ## Integration with Other Skills
 

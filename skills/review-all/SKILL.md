@@ -2,8 +2,9 @@
 name: review-all
 description: >-
   Orchestrator that spawns parallel review Tasks for comprehensive code review.
-  Use when user asks to "review all", "full review", "comprehensive review",
-  "run all reviewers", or needs systematic multi-dimensional code review
+  This skill should be used when the user asks for "review all", "full review",
+  "comprehensive review", "run all reviewers", "deep review", "thorough review",
+  "iterative review", or needs systematic multi-dimensional code review
   across security, performance, data integrity, and language-specific quality.
 ---
 
@@ -148,6 +149,85 @@ Use manual mode for:
 - Targeted analysis of specific concerns
 - Iterative review during development
 - Quick checks before commits
+
+---
+
+## Iterative Mode (Rule of Five)
+
+When user requests "deep review", "thorough review", or "iterative review", run **5 passes** instead of 1. Each pass uses the same reviewer set (same selection logic as standard mode) but with escalating scope constraints. Each pass **widens scope cumulatively** — reviewers look for everything from previous pass categories plus new ones. (Scope categories carry forward; individual findings do not transfer automatically between fresh Task invocations.)
+
+### Pass Definitions
+
+| Pass | Scope | Report on | Do NOT report on |
+|------|-------|-----------|------------------|
+| 1 | Narrow | Bugs, syntax errors, logic flaws, type errors | Style, naming, architecture, module boundaries |
+| 2 | Mixed-narrow | All of Pass 1 + SRP violations, error handling gaps, naming clarity, edge cases | Architecture, cross-file coupling, system design |
+| 3 | Mixed-broad | All of Pass 1-2 + coupling between modules, test coverage gaps, API contract consistency, duplication | System-level architecture, performance at scale |
+| 4 | Broad | All of Pass 1-3 + architecture alignment, layer violations, integration points, performance at scale | Nothing excluded — full scope |
+| 5 | Convergence | Confirm previous findings are addressed, flag anything remaining | Nothing excluded — verify completeness |
+
+### Scope Constraint Mechanism
+
+Each pass uses the same parallel Task spawning mechanism as standard mode (Step 3), with a scope constraint prepended to each reviewer's prompt:
+
+**Pass 1:**
+```
+SCOPE CONSTRAINT: This is a narrow pass (1 of 5). Only report bugs, syntax errors, logic flaws, and type errors. Do NOT report on style, naming, architecture, or module boundaries. Focus on "does this code work correctly?" not "is this code well-designed?"
+```
+
+**Pass 2:** Focus on "is each piece doing the right job?" not "how do the pieces fit together?"
+```
+SCOPE CONSTRAINT: This is a mixed-narrow pass (2 of 5). Report on everything from Pass 1 plus: SRP violations, error handling gaps, naming clarity, and missing edge cases. Do NOT yet report on cross-file coupling, architecture, or system design.
+```
+
+**Pass 3:** Focus on "do the pieces fit together well?" not "does the system work at scale?"
+```
+SCOPE CONSTRAINT: This is a mixed-broad pass (3 of 5). Report on everything from Passes 1-2 plus: coupling between modules, test coverage gaps, API contract consistency, and code duplication. Do NOT yet report on system-level architecture or performance at scale.
+```
+
+**Pass 4:**
+```
+SCOPE CONSTRAINT: This is a broad pass (4 of 5). Report on all concerns: correctness, design, coupling, architecture alignment, layer violations, integration points, and performance at scale. Nothing is excluded.
+```
+
+**Pass 5:**
+```
+SCOPE CONSTRAINT: This is the convergence pass (5 of 5). Review the full codebase against all previous findings. Confirm which issues have been addressed. Flag anything remaining or newly discovered. Do not re-report issues the user explicitly accepted or deferred.
+```
+
+### Iterative Workflow
+
+1. Run Pass 1 with all selected reviewers
+2. Present findings to user
+3. Ask the user: "Address these findings and proceed to the next pass, or stop here?"
+4. If the user indicates they will fix issues, wait for confirmation that changes are complete before proceeding
+5. Record user decisions for each finding: **fixed**, **deferred**, or **accepted**
+6. Run next pass with expanded scope
+7. Repeat steps 2-6 through Pass 5
+8. Output convergence report
+
+**Pass 5 context:** For Pass 5 (convergence), append a summary of all open and deferred findings from previous passes to each reviewer's prompt so they can verify resolution.
+
+**State tracking:** Maintain a running tally of findings per pass in the conversation context. After each pass, categorize findings as: new, fixed, still-open, deferred, or accepted. This data feeds the convergence report.
+
+**Early termination:** If a pass finds 0 new issues and all previous issues are fixed, deferred, or accepted, skip remaining passes and output the convergence report immediately. Early termination is not permitted before Pass 2 — at least two passes must complete to establish a trend.
+
+### Convergence Report
+
+After the final pass, output:
+
+```markdown
+### Convergence Report
+- Passes completed: 5 (or fewer if early termination)
+- Issues per pass: [12, 8, 3, 1, 0]
+- Status: CONVERGED | NOT CONVERGED
+- Fixed: [count]
+- Deferred: [list with rationale]
+- Accepted: [list with rationale]
+```
+
+**CONVERGED**: Final pass found 0 new issues not identified in previous passes.
+**NOT CONVERGED**: Final pass found new issues — consider additional review.
 
 ---
 
